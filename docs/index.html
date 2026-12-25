@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Primary Meta Tags -->
+  <title>JointRF-AAV: Continuous–Ordinal Joint Random Forest | Shahid Beheshti University</title>
+  <meta name="title" content="Continuous–Ordinal Joint Random Forest with Constrained Log-Likelihood Loss">
+  <meta name="description" content="Bivariate Joint Random Forest embedding the probit scale identification constraint inside a Constrained Joint NLL Loss for proteomic biomarker analysis and remission assessment in ANCA-associated vasculitis (AAV).">
+  <meta name="keywords" content="Joint Random Forest, ANCA-Associated Vasculitis, AAV, eGFR, BVAS, Ordinal Probit, Constrained Log-Likelihood, Proteomic Biomarkers, AHSG, LRG1, Statistical Machine Learning">
+  <meta name="author" content="Alireza Jahanbakhsh, Ehsan Shahbazi, Ehsan Bahrami Samani">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+  <meta name="theme-color" content="#1e3a5f">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="JointRF-AAV · Shahid Beheshti University">
+  <meta property="og:title" content="Continuous–Ordinal Joint Random Forest with Constrained Log-Likelihood Loss">
+  <meta property="og:description" content="Constrained Joint NLL Loss with unit latent variance for simultaneous eGFR regression and BVAS severity classification in ANCA-associated vasculitis.">
+  <meta property="og:url" content="https://alizjahan.github.io/Joint-Random-Forest-AAV-Vasculitis-Paper/">
+  <meta property="og:image" content="https://alizjahan.github.io/Joint-Random-Forest-AAV-Vasculitis-Paper/static/images/social_preview.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="JointRF-AAV: Constrained Continuous–Ordinal Random Forest">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JointRF-AAV: Continuous–Ordinal Joint Random Forest">
+  <meta name="twitter:description" content="Constrained Joint NLL Loss for proteomic biomarker analysis and remission assessment in ANCA-associated vasculitis (AAV).">
+  <meta name="twitter:image" content="https://alizjahan.github.io/Joint-Random-Forest-AAV-Vasculitis-Paper/static/images/social_preview.jpg">
+  <meta name="twitter:image:alt" content="JointRF-AAV Research Project Page">
+
+  <!-- Academic / Google Scholar Meta Tags -->
+  <meta name="citation_title" content="Continuous–Ordinal Joint Random Forest with Constrained Log-Likelihood Loss">
+  <meta name="citation_author" content="Jahanbakhsh, Alireza">
+  <meta name="citation_author" content="Shahbazi, Ehsan">
+  <meta name="citation_author" content="Bahrami Samani, Ehsan">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_pdf_url" content="https://alizjahan.github.io/Joint-Random-Forest-AAV-Vasculitis-Paper/static/pdfs/manuscript_en.pdf">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+  <link rel="apple-touch-icon" href="static/images/favicon.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <!-- MathJax 3 Configuration -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Structured Data (ScholarlyArticle) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Continuous–Ordinal Joint Random Forest with Constrained Log-Likelihood Loss",
+    "description": "Application to Proteomic Biomarker Analysis and Remission Assessment in ANCA-Associated Vasculitis (AAV).",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Alireza Jahanbakhsh",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Shahid Beheshti University"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Ehsan Shahbazi",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Shahid Beheshti University"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Ehsan Bahrami Samani",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Shahid Beheshti University"
+        }
+      }
+    ],
+    "datePublished": "2026",
+    "url": "https://alizjahan.github.io/Joint-Random-Forest-AAV-Vasculitis-Paper/",
+    "isAccessibleForFree": true,
+    "keywords": ["Joint Random Forest", "ANCA-Associated Vasculitis", "Ordinal Probit", "Proteomic Biomarkers"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky Navigation -->
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="site-nav-inner">
+      <a class="site-brand" href="#top">
+        <img src="static/images/favicon.svg" alt="" width="26" height="26" aria-hidden="true">
+        <span>JointRF-AAV</span>
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#abstract">Abstract</a></li>
+        <li><a href="#method">Method</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#figures">Figures</a></li>
+        <li><a href="#paper">Paper &amp; Code</a></li>
+        <li><a href="#BibTeX">BibTeX</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <!-- Hero / Publication Header -->
+    <header class="publication-header" id="top">
+      <div class="container is-max-academic has-text-centered">
+        <div class="status-pill" role="status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Pre-Submission Manuscript · 2026</span>
+        </div>
+
+        <h1 class="publication-title">
+          Continuous–Ordinal Joint Random Forest with Constrained Log-Likelihood Loss
+        </h1>
+        <p class="publication-tagline">
+          Application to Proteomic Biomarker Analysis and Remission Assessment in ANCA-Associated Vasculitis (AAV)
+        </p>
+
+        <div class="publication-authors">
+          <span class="author-block">
+            <a href="https://github.com/Alizjahan" target="_blank" rel="noopener noreferrer">Alireza Jahanbakhsh</a><sup>1</sup>
+          </span>
+          <span class="author-block">
+            <a href="https://github.com/EhsanShahbazii" target="_blank" rel="noopener noreferrer">Ehsan Shahbazi</a><sup>1</sup>
+          </span>
+          <span class="author-block">
+            <span>Ehsan Bahrami Samani</span><sup>2*</sup>
+          </span>
+        </div>
+
+        <div class="publication-affiliations">
+          <span><sup>1</sup> M.Sc. Student in Data Science, Shahid Beheshti University</span>
+          <span><sup>2</sup> Professor of Statistics, Shahid Beheshti University</span>
+          <br>
+          <span class="venue-tag">Faculty of Mathematical Sciences · Shahid Beheshti University, Tehran, Iran</span>
+          <span class="eql-note"><sup>*</sup> Corresponding Author</span>
+        </div>
+
+        <div class="publication-links" role="group" aria-label="Paper resources">
+          <a href="static/pdfs/manuscript_en.pdf" target="_blank" rel="noopener noreferrer" class="pub-btn is-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            <span>Paper (PDF)</span>
+          </a>
+
+          <a href="https://github.com/Alizjahan/Joint-Random-Forest-AAV-Vasculitis-Paper" target="_blank" rel="noopener noreferrer" class="pub-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.42.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path>
+            </svg>
+            <span>Code</span>
+          </a>
+
+          <a href="https://github.com/Alizjahan/Joint-Random-Forest-AAV-Vasculitis-Paper/blob/main/notebooks/JointRF_AAV_Analysis.ipynb" target="_blank" rel="noopener noreferrer" class="pub-btn is-outline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+            <span>Notebook</span>
+          </a>
+
+          <a href="https://doi.org/10.1038/s41467-026-75755-6" target="_blank" rel="noopener noreferrer" class="pub-btn is-outline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+            </svg>
+            <span>Data Source (DOI)</span>
+          </a>
+
+          <a href="#BibTeX" class="pub-btn is-outline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path>
+              <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"></path>
+            </svg>
+            <span>BibTeX</span>
+          </a>
+        </div>
+      </div>
+    </header>
+  </main>
+
+  <script defer src="static/js/index.js"></script>
+</body>
+</html>
