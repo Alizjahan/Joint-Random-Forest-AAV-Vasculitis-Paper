@@ -217,6 +217,93 @@
         </div>
       </div>
     </header>
+
+    <!-- Teaser / Architecture Flowchart -->
+    <section class="teaser-section" aria-label="Architecture overview">
+      <div class="container is-max-academic">
+        <div class="figure-card">
+          <button
+            type="button"
+            class="figure-trigger"
+            data-lightbox-src="static/images/architecture_flowchart.jpg"
+            data-lightbox-caption="Figure 1. End-to-end architecture of JointRF-AAV: first-visit deduplication and preprocessing (Stage 1), dual continuous–ordinal response modeling under the probit scale constraint Var(Y* | X) = σ_b² + σ_e² = 1 (Stage 2), Constrained Joint NLL splitting across T = 150 trees (Stage 3), and leak-free validation cutpoint calibration for independent test inference (Stage 4)."
+            aria-label="Enlarge architecture flowchart"
+          >
+            <img
+              src="static/images/architecture_flowchart.jpg"
+              alt="JointRF-AAV four-stage architecture flowchart from raw cohort preprocessing to Constrained Joint NLL Random Forest training and leak-free test inference"
+              width="2400"
+              height="1531"
+              loading="eager"
+              decoding="async"
+            >
+            <span class="zoom-hint" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                <line x1="11" y1="8" x2="11" y2="14"></line>
+                <line x1="8" y1="11" x2="14" y2="11"></line>
+              </svg>
+              Click to enlarge
+            </span>
+          </button>
+          <p class="figure-caption">
+            <strong>Figure 1.</strong> End-to-end <strong>JointRF-AAV</strong> pipeline embedding the latent probit scale constraint
+            ($\mathrm{Var}(Y_i^* \mid X_i) = \sigma_b^2 + \sigma_e^2 = 1$) inside a Constrained Joint Negative Log-Likelihood Loss ($\omega_y = 2.0$), followed by validation-set cutpoint calibration without test-time eGFR leakage.
+          </p>
+        </div>
+
+        <div class="kpi-grid" aria-label="Key experimental highlights">
+          <div class="kpi-card is-teal">
+            <div class="kpi-value">+9.95%</div>
+            <div class="kpi-label">Test eGFR RMSE Reduction</div>
+            <div class="kpi-detail">18.62 → 16.77 (Case 2, 16 features)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">2.11&times;</div>
+            <div class="kpi-label">Test R&sup2; Improvement</div>
+            <div class="kpi-detail">0.146 → 0.308 (Case 2)</div>
+          </div>
+          <div class="kpi-card is-teal">
+            <div class="kpi-value">76.7% / 73.3%</div>
+            <div class="kpi-label">Test BVAS Accuracy</div>
+            <div class="kpi-detail">Macro-F1: 0.693 (C1) · 0.644 (C2)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">N = 196</div>
+            <div class="kpi-label">Unique AAV Patients</div>
+            <div class="kpi-detail">137 Train · 29 Val · 30 Test</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Abstract -->
+    <section class="section is-light" id="abstract">
+      <div class="container is-max-reading">
+        <h2 class="section-heading">Abstract</h2>
+        <div class="abstract-body">
+          <p>
+            Assessing disease severity and remission rates in patients with ANCA-associated vasculitis (AAV) requires simultaneous monitoring of two correlated clinical outcomes: a continuous renal function response (<strong>eGFR</strong>) and an ordinal vascular inflammation severity response (<strong>BVAS</strong>). Conventional machine learning approaches model these outcomes independently, discarding structural physiological coupling and suffering from severe overfitting in high-dimensional proteomic settings.
+          </p>
+          <p>
+            In this study, we develop a <strong>Continuous–Ordinal Joint Random Forest</strong> driven by a <strong>Constrained Joint Negative Log-Likelihood Loss</strong> (Joint NLL Loss). The central methodological contribution is the direct embedding of the probit scale identification constraint ($\sigma_e^2 + \sigma_b^2 = 1$) inside the loss function, resolving latent scale non-identifiability in the presence of a free intercept and stabilizing the joint error covariance matrix. Plasma proteomic and clinical records of 196 unique patients from the Jerke et al. (2026) cohort were partitioned into training ($N_{\text{train}} = 137$), validation ($N_{\text{val}} = 29$), and independent test ($N_{\text{test}} = 30$) splits.
+          </p>
+          <p>
+            Experimental results demonstrate that the proposed constrained joint loss acts as an intrinsic physiological regularizer: it reduces independent test eGFR RMSE by up to <strong>9.95%</strong>, more than doubles the coefficient of determination ($R^2$: 0.146 → 0.308), and improves ordinal Macro-F1 across both feature scenarios (0.693 vs. 0.683 in Case 1; 0.644 vs. 0.622 in Case 2). Moreover, the joint model maintains stability under VIF-based collinearity pruning while highlighting <code>AHSG_001</code> (Fetuin-A) and <code>LRG1_045</code> as the most statistically significant biomarkers of clinical remission and active vascular inflammation.
+          </p>
+        </div>
+
+        <div class="keyword-list" aria-label="Keywords">
+          <span class="keyword-chip">Joint Random Forest</span>
+          <span class="keyword-chip">Constrained Log-Likelihood</span>
+          <span class="keyword-chip">Scale Identification</span>
+          <span class="keyword-chip">Ordinal Probit</span>
+          <span class="keyword-chip">ANCA-Associated Vasculitis</span>
+          <span class="keyword-chip">Proteomic Biomarkers</span>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script defer src="static/js/index.js"></script>
