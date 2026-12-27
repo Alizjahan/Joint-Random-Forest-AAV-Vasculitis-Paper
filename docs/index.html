@@ -400,6 +400,182 @@
         </div>
       </div>
     </section>
+
+    <!-- Empirical Results -->
+    <section class="section is-light" id="results">
+      <div class="container is-max-academic">
+        <h2 class="section-heading">Benchmark Results</h2>
+        <p class="section-subtitle">
+          Comparison between independent Random Forests (Regular RF) and <strong>JointRF-AAV</strong> across both feature sets and all data splits. Improvement percentages are computed from unrounded JSON metrics.
+        </p>
+
+        <!-- Interactive Controls -->
+        <div class="results-controls">
+          <div class="segmented-tabs" role="tablist" aria-label="Feature scenario">
+            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-scenario="case_2_cleansed_16">
+              Case 2 · 16 Pruned
+            </button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-scenario="case_1_collinear_22">
+              Case 1 · 22 Features
+            </button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-scenario="both">
+              Compare Both
+            </button>
+          </div>
+
+          <div class="segmented-tabs is-subtle" role="tablist" aria-label="Dataset split">
+            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-split="all">All Splits</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-split="test">Test (30)</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-split="val">Val (29)</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-split="train">Train (137)</button>
+          </div>
+        </div>
+
+        <!-- Benchmark Table -->
+        <div class="table-card">
+          <div class="table-card-header">
+            <h3 id="benchmark-table-title">Case 2: 16 Pruned Features (Without Collinearity)</h3>
+            <span class="table-meta" id="benchmark-table-meta">Calibrated cutpoints: κ₁* = -0.339, κ₂* = 0.835</span>
+          </div>
+          <div class="table-scroll" role="region" aria-label="Benchmark metrics table" tabindex="0">
+            <table class="booktabs-table" id="benchmark-table">
+              <thead>
+                <tr>
+                  <th>Scenario</th>
+                  <th>Split</th>
+                  <th class="num">Reg. RMSE</th>
+                  <th class="num">Joint RMSE</th>
+                  <th class="num">RMSE Δ</th>
+                  <th class="num">Reg. R&sup2;</th>
+                  <th class="num">Joint R&sup2;</th>
+                  <th class="num">Reg. Acc.</th>
+                  <th class="num">Joint Acc.</th>
+                  <th class="num">Reg. F1</th>
+                  <th class="num">Joint F1</th>
+                </tr>
+              </thead>
+              <tbody id="benchmark-tbody">
+                <!-- Populated by static/js/index.js from benchmark_results.json (SSR fallback below) -->
+                <tr>
+                  <td>Case 2 (16)</td>
+                  <td><span class="split-pill">TRAIN</span></td>
+                  <td class="num">14.71</td><td class="num">18.11</td><td class="num"><span class="delta-badge is-neg">-23.2%</span></td>
+                  <td class="num">0.741</td><td class="num">0.607</td><td class="num">96.35%</td><td class="num">85.40%</td><td class="num">0.959</td><td class="num">0.815</td>
+                </tr>
+                <tr>
+                  <td>Case 2 (16)</td>
+                  <td><span class="split-pill">VAL</span></td>
+                  <td class="num">20.24</td><td class="num">20.96</td><td class="num"><span class="delta-badge is-neg">-3.5%</span></td>
+                  <td class="num">0.342</td><td class="num">0.295</td><td class="num">65.52%</td><td class="num"><strong>75.86%</strong></td><td class="num">0.547</td><td class="num"><strong>0.691</strong></td>
+                </tr>
+                <tr class="is-highlight-row">
+                  <td>Case 2 (16)</td>
+                  <td><span class="split-pill is-test">TEST</span></td>
+                  <td class="num">18.62</td><td class="num"><strong>16.77</strong></td><td class="num"><span class="delta-badge is-pos">+9.95%</span></td>
+                  <td class="num">0.146</td><td class="num"><strong>0.308</strong></td><td class="num">70.00%</td><td class="num"><strong>73.33%</strong></td><td class="num">0.622</td><td class="num"><strong>0.644</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-footnote">
+            Independent Regular RF memorizes training noise (&gt;96% train accuracy) and drops to 70.00% on the test set when collinear predictors are pruned. In contrast, JointRF-AAV reduces test eGFR RMSE by +7.84% (Case 1) to +9.95% (Case 2) and outperforms Regular RF in Macro-F1 across both scenarios.
+          </p>
+        </div>
+
+        <!-- Dynamic Confusion Matrix Comparison -->
+        <div class="cm-panel" id="cm-panel" aria-live="polite">
+          <div class="cm-panel-header">
+            <h3>BVAS Severity Confusion Matrices</h3>
+            <span class="table-meta" id="cm-subtitle">Case 2 (16 Pruned) · Independent Test Set (N = 30)</span>
+          </div>
+          <div class="cm-grid" id="cm-grid"></div>
+        </div>
+
+        <!-- Parametric Statistical Inference (Collapsible Academic Details) -->
+        <div class="secondary-tables-grid">
+          <details class="academic-details" open>
+            <summary>Parametric MLE Estimates (Training Cohort, N = 137)</summary>
+            <div class="table-scroll" tabindex="0">
+              <table class="booktabs-table is-compact">
+                <thead>
+                  <tr>
+                    <th>Parameter</th>
+                    <th class="num">Estimate</th>
+                    <th class="num">Std. Err.</th>
+                    <th class="num">z-Stat</th>
+                    <th class="num">p-Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Marginal eGFR Mean ($\mu_z$)</td><td class="num">41.64</td><td class="num">2.48</td><td class="num">16.80</td><td class="num">&lt;0.0001</td></tr>
+                  <tr><td>Probit Intercept ($\gamma_0$)</td><td class="num">-0.34</td><td class="num">0.12</td><td class="num">-2.83</td><td class="num">0.0046</td></tr>
+                  <tr><td>First Cutpoint ($\kappa_1$)</td><td class="num">-0.24</td><td class="num">0.10</td><td class="num">-2.40</td><td class="num">0.0164</td></tr>
+                  <tr><td>Second Cutpoint ($\kappa_2$)</td><td class="num">0.63</td><td class="num">0.11</td><td class="num">5.72</td><td class="num">&lt;0.0001</td></tr>
+                  <tr class="is-highlight-row"><td>Residual Correlation ($\rho$)</td><td class="num"><strong>-0.318</strong></td><td class="num">0.07</td><td class="num">-4.54</td><td class="num">&lt;0.0001</td></tr>
+                  <tr><td>eGFR Scale ($\sigma_z$)</td><td class="num">29.01</td><td class="num">1.75</td><td class="num">16.58</td><td class="num">&lt;0.0001</td></tr>
+                  <tr><td>Probit Error Var. ($\sigma_e^2$)</td><td class="num">0.72</td><td class="num">0.06</td><td class="num">—</td><td class="num">Constrained</td></tr>
+                  <tr><td>Random Effect Var. ($\sigma_b^2$)</td><td class="num">0.28</td><td class="num">0.06</td><td class="num">—</td><td class="num">Constrained</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <details class="academic-details" open>
+            <summary>Significant Proteomic Biomarkers</summary>
+            <div class="table-scroll" tabindex="0">
+              <table class="booktabs-table is-compact">
+                <thead>
+                  <tr>
+                    <th>Biomarker</th>
+                    <th>Endpoint</th>
+                    <th class="num">Std. &beta;</th>
+                    <th class="num">p-Value</th>
+                    <th>Role</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="is-highlight-row">
+                    <td><code>AHSG_001</code> <span class="muted">(Fetuin-A)</span></td>
+                    <td>BVAS ($Y$)</td>
+                    <td class="num">-0.412</td>
+                    <td class="num">0.0001</td>
+                    <td>Protective remission marker</td>
+                  </tr>
+                  <tr>
+                    <td><code>LRG1_045</code></td>
+                    <td>eGFR ($Z$)</td>
+                    <td class="num">-0.335</td>
+                    <td class="num">0.0013</td>
+                    <td>Glomerular filtration decline</td>
+                  </tr>
+                  <tr>
+                    <td><code>LRG1_045</code></td>
+                    <td>BVAS ($Y$)</td>
+                    <td class="num">+0.294</td>
+                    <td class="num">0.0158</td>
+                    <td>Active vascular inflammation</td>
+                  </tr>
+                  <tr>
+                    <td><code>COMP_023</code></td>
+                    <td>eGFR ($Z$)</td>
+                    <td class="num">-0.261</td>
+                    <td class="num">0.0196</td>
+                    <td>Fibrotic remodeling</td>
+                  </tr>
+                  <tr>
+                    <td><code>CRP_050</code></td>
+                    <td>BVAS ($Y$)</td>
+                    <td class="num">+0.255</td>
+                    <td class="num">0.0241</td>
+                    <td>Acute-phase response</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script defer src="static/js/index.js"></script>
