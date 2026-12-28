@@ -576,7 +576,122 @@
         </div>
       </div>
     </section>
+
+    <!-- Key Figures Carousel Gallery -->
+    <section class="section" id="figures">
+      <div class="container is-max-academic">
+        <h2 class="section-heading">Key Figures</h2>
+        <p class="section-subtitle">
+          Browse publication figures using arrows, dots, thumbnails, or swipe gestures. Click any figure to inspect it at high resolution.
+        </p>
+
+        <div class="carousel-wrapper" role="region" aria-roledescription="carousel" aria-label="Publication figures gallery" id="figures-carousel">
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="carousel-track">
+              <article class="carousel-slide" aria-roledescription="slide" aria-label="1 of 5">
+                <button type="button" class="figure-trigger" data-lightbox-src="static/images/eda_correlations_and_distributions.png" data-lightbox-caption="Figure 2. Exploratory data analysis on the training cohort (N = 137): (A) eGFR distribution with Gaussian fit, (B) BVAS ordinal class breakdown, (C) Variance Inflation Factor (VIF) scores highlighting collinearity above 5.0, and (D) biomarker correlations with both responses.">
+                  <img src="static/images/eda_correlations_and_distributions.png" alt="Four-panel exploratory data analysis showing eGFR distribution, BVAS class counts, VIF multicollinearity scores, and biomarker correlations" loading="lazy" decoding="async">
+                </button>
+                <p class="slide-caption">
+                  <strong>Figure 2 — Exploratory Data Analysis &amp; VIF.</strong> Continuous eGFR distribution, BVAS ordinal breakdown (49.6% remission, 27.7% moderate, 22.6% severe), collinearity diagnostics (9 predictors with VIF &gt; 5), and dual-response correlations on the training set ($N_{\text{train}} = 137$).
+                </p>
+              </article>
+
+              <article class="carousel-slide" aria-roledescription="slide" aria-label="2 of 5">
+                <button type="button" class="figure-trigger" data-lightbox-src="static/images/significant_biomarkers_inference.png" data-lightbox-caption="Figure 3. Parametric inference forest plots (95% confidence intervals): (A) Linear OLS coefficients for continuous eGFR highlighting Age_years, LRG1_045, and COMP_023; (B) Ordinal Probit latent coefficients for BVAS highlighting AHSG_001 (protective), LRG1_045 (active inflammation), and AAV_group_PR3.">
+                  <img src="static/images/significant_biomarkers_inference.png" alt="Forest plots with 95 percent confidence intervals for OLS regression on eGFR and Ordinal Probit regression on BVAS" loading="lazy" decoding="async">
+                </button>
+                <p class="slide-caption">
+                  <strong>Figure 3 — Parametric Biomarker Inference.</strong> Forest plots (95% CI) for OLS regression on eGFR ($Z$) and Ordinal Probit regression on BVAS ($Y$). <code>LRG1_045</code> drives both renal decline and vascular inflammation, while <code>AHSG_001</code> is the strongest protective marker of remission.
+                </p>
+              </article>
+
+              <article class="carousel-slide" aria-roledescription="slide" aria-label="3 of 5">
+                <button type="button" class="figure-trigger" data-lightbox-src="static/images/learning_curves_train_val_test.png" data-lightbox-caption="Figure 4. Train, validation, and independent test performance comparison between Regular RF and Constrained Joint RF: eGFR RMSE and BVAS Macro-F1 for Case 1 (22 features) and Case 2 (16 VIF-pruned features).">
+                  <img src="static/images/learning_curves_train_val_test.png" alt="Bar chart comparing Regular RF and Joint RF across Train, Validation, and Test splits for RMSE and Macro-F1 in Case 1 and Case 2" loading="lazy" decoding="async">
+                </button>
+                <p class="slide-caption">
+                  <strong>Figure 4 — Generalization Across Splits.</strong> Regular RF achieves lower training error through memorization, while JointRF-AAV delivers consistently lower test RMSE (+7.84% in Case 1, +9.95% in Case 2) and higher validation and test Macro-F1.
+                </p>
+              </article>
+
+              <article class="carousel-slide" aria-roledescription="slide" aria-label="4 of 5">
+                <button type="button" class="figure-trigger" data-lightbox-src="static/images/confusion_matrices_comparison.png" data-lightbox-caption="Figure 5. Confusion matrices for ordinal BVAS severity classification on the independent test set (N = 30), comparing Regular RF and JointRF-AAV across Case 1 (22 features) and Case 2 (16 pruned features).">
+                  <img src="static/images/confusion_matrices_comparison.png" alt="Confusion matrices comparing Regular RF and Joint RF on the independent test set of 30 patients across Case 1 and Case 2" loading="lazy" decoding="async">
+                </button>
+                <p class="slide-caption">
+                  <strong>Figure 5 — Test Set Confusion Matrices ($N_{\text{test}} = 30$).</strong> JointRF-AAV identifies all 15 remission cases (100% recall on Class 0) in both scenarios and improves accuracy from 70.0% to 73.3% under collinearity pruning.
+                </p>
+              </article>
+
+              <article class="carousel-slide" aria-roledescription="slide" aria-label="5 of 5">
+                <button type="button" class="figure-trigger" data-lightbox-src="static/images/architecture_flowchart.jpg" data-lightbox-caption="Figure 1. Full four-stage JointRF-AAV methodology flowchart: cohort deduplication, unit-variance scale identification constraint, Constrained Joint NLL tree splitting, and leak-free validation calibration.">
+                  <img src="static/images/architecture_flowchart.jpg" alt="Complete four-stage JointRF-AAV architecture flowchart" loading="lazy" decoding="async">
+                </button>
+                <p class="slide-caption">
+                  <strong>Figure 1 — Method Architecture Flowchart.</strong> Full end-to-end schematic summarizing preprocessing, the scale constraint, tree training objective, and test-time inference without eGFR leakage.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <button type="button" class="carousel-btn is-prev" id="carousel-prev" aria-label="Previous figure">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button type="button" class="carousel-btn is-next" id="carousel-next" aria-label="Next figure">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+
+          <div class="carousel-controls">
+            <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Select figure"></div>
+            <span class="carousel-counter" id="carousel-counter" aria-live="polite">1 / 5</span>
+          </div>
+
+          <div class="carousel-thumbs" id="carousel-thumbs" aria-label="Figure thumbnails">
+            <button type="button" class="thumb-btn is-active" data-slide="0">
+              <img src="static/images/eda_correlations_and_distributions.png" alt="EDA & VIF thumbnail" loading="lazy">
+              <span>EDA &amp; VIF</span>
+            </button>
+            <button type="button" class="thumb-btn" data-slide="1">
+              <img src="static/images/significant_biomarkers_inference.png" alt="Biomarker forest plot thumbnail" loading="lazy">
+              <span>Inference</span>
+            </button>
+            <button type="button" class="thumb-btn" data-slide="2">
+              <img src="static/images/learning_curves_train_val_test.png" alt="Learning curves thumbnail" loading="lazy">
+              <span>Curves</span>
+            </button>
+            <button type="button" class="thumb-btn" data-slide="3">
+              <img src="static/images/confusion_matrices_comparison.png" alt="Confusion matrices thumbnail" loading="lazy">
+              <span>Matrices</span>
+            </button>
+            <button type="button" class="thumb-btn" data-slide="4">
+              <img src="static/images/architecture_flowchart.jpg" alt="Architecture flowchart thumbnail" loading="lazy">
+              <span>Flowchart</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- Lightbox Modal for High-Res Figure Inspection -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="High-resolution figure viewer" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close figure viewer" data-lightbox-close>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <img id="lightbox-img" src="" alt="">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
 
   <script defer src="static/js/index.js"></script>
 </body>
