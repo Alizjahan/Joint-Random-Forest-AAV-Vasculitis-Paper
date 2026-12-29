@@ -676,7 +676,149 @@
         </div>
       </div>
     </section>
+
+    <!-- Paper PDF, Reproducibility & Data Governance -->
+    <section class="section is-light" id="paper">
+      <div class="container is-max-academic">
+        <h2 class="section-heading">Paper, Code &amp; Data</h2>
+        <p class="section-subtitle">
+          Reproducible Python implementation, full manuscript PDF, and provenance notes for the underlying proteomic cohort.
+        </p>
+
+        <div class="code-card">
+          <div class="code-card-header">
+            <span class="code-lang">Python · Quick Start (<code>src/joint_random_forest.py</code>)</span>
+            <button type="button" class="copy-btn" data-copy-target="quickstart-code" aria-label="Copy quick start code">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Copy</span>
+            </button>
+          </div>
+          <pre id="quickstart-code"><code>from src import BivariateJointRandomForest
+
+model = BivariateJointRandomForest(
+    n_trees=150,
+    max_depth=5,
+    min_samples_leaf=4,
+    max_features=0.6,
+    subsample=0.8,
+    weight_y=2.0,
+    random_state=42,
+)
+model.fit(X_train, z_train, y_train)
+model.calibrate_cutpoints(X_val, y_val)
+
+egfr_pred = model.predict_z(X_test)
+bvas_pred = model.predict_y(X_test)</code></pre>
+        </div>
+
+        <div class="pdf-card">
+          <div class="pdf-card-header">
+            <div>
+              <h3>Manuscript Preview (PDF)</h3>
+              <p class="table-meta">English pre-submission draft · <code>manuscript_en.pdf</code> (1.3 MB)</p>
+            </div>
+            <div class="pdf-actions">
+              <a href="static/pdfs/manuscript_en.pdf" target="_blank" rel="noopener noreferrer" class="pub-btn is-primary is-small">
+                Open PDF
+              </a>
+              <a href="static/pdfs/manuscript_en.pdf" download="JointRF_AAV_Manuscript.pdf" class="pub-btn is-outline is-small">
+                Download
+              </a>
+            </div>
+          </div>
+          <div class="pdf-embed-wrap">
+            <iframe
+              src="static/pdfs/manuscript_en.pdf"
+              title="JointRF-AAV English manuscript PDF"
+              loading="lazy"
+            ></iframe>
+          </div>
+          <div class="pdf-mobile-fallback">
+            <p>Inline PDF preview is hidden on narrow mobile screens for readability. Use the buttons above to open or download the full manuscript.</p>
+          </div>
+        </div>
+
+        <div class="governance-card">
+          <div class="governance-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+          </div>
+          <div>
+            <h3>Data Source &amp; Governance</h3>
+            <p>
+              This study analyzes the curated clinical and targeted plasma proteomics cohort from
+              <strong>Jerke, U., Kirchner, M., Bartolomaeus, T. U. P., et al. (2026)</strong>,
+              <em>“Towards a proteomic plasma biomarker panel for diagnosing vasculitis remission,”</em>
+              <strong>Nature Communications</strong>, 17:6825.
+              DOI: <a href="https://doi.org/10.1038/s41467-026-75755-6" target="_blank" rel="noopener noreferrer"><code>10.1038/s41467-026-75755-6</code></a>
+              · Raw proteomics repository: ProteomeXchange / PRIDE (<code>PXD079232</code>).
+              Patient-level data files are intentionally excluded from this public project page.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BibTeX Citation -->
+    <section class="section" id="BibTeX">
+      <div class="container is-max-reading">
+        <div class="bibtex-header">
+          <h2 class="section-heading is-left">BibTeX</h2>
+          <button type="button" class="copy-btn" data-copy-target="bibtex-code" aria-label="Copy BibTeX citation">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Copy</span>
+          </button>
+        </div>
+        <div class="code-card is-bibtex">
+          <pre id="bibtex-code"><code>@article{jahanbakhsh2026jointrf,
+  title   = {Continuous--Ordinal Joint Random Forest with Constrained Log-Likelihood Loss: Application to Proteomic Biomarker Analysis and Remission Assessment in ANCA-Associated Vasculitis},
+  author  = {Jahanbakhsh, Alireza and Shahbazi, Ehsan and Bahrami Samani, Ehsan},
+  journal = {Manuscript in preparation, Shahid Beheshti University},
+  year    = {2026},
+  url     = {https://alizjahan.github.io/Joint-Random-Forest-AAV-Vasculitis-Paper/}
+}</code></pre>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- Footer (Standard Academic Project Page Template Attribution) -->
+  <footer class="site-footer">
+    <div class="container is-max-reading has-text-centered">
+      <div class="footer-links">
+        <a href="https://github.com/Alizjahan/Joint-Random-Forest-AAV-Vasculitis-Paper" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <span aria-hidden="true">·</span>
+        <a href="static/pdfs/manuscript_en.pdf" target="_blank" rel="noopener noreferrer">Manuscript PDF</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://doi.org/10.1038/s41467-026-75755-6" target="_blank" rel="noopener noreferrer">Source Dataset (DOI)</a>
+      </div>
+      <p class="footer-note">
+        Faculty of Mathematical Sciences, Shahid Beheshti University, Tehran, Iran.<br>
+        This page is built using the
+        <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener noreferrer">Academic Project Page Template</a>
+        adopted from
+        <a href="https://nerfies.github.io" target="_blank" rel="noopener noreferrer">Nerfies</a>,
+        licensed under
+        <a rel="license noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scroll To Top -->
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Scroll back to top" hidden>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
 
   <!-- Lightbox Modal for High-Res Figure Inspection -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="High-resolution figure viewer" hidden>
