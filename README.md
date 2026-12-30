@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="https://alizjahan.github.io/Joint-Random-Forest-AAV-Vasculitis-Paper/"><img src="https://img.shields.io/badge/Project%20Page-GitHub%20Pages-0c4f4a?style=flat-square" alt="Project Page"></a>
   <img src="https://img.shields.io/badge/Institution-Shahid%20Beheshti%20University-1e3a5f?style=flat-square" alt="SBU">
   <img src="https://img.shields.io/badge/Status-Pre--Submission%20(Private)-7c3f12?style=flat-square" alt="Status">
   <img src="https://img.shields.io/badge/Python-3.10%2B-0c4f4a?style=flat-square" alt="Python">
@@ -16,7 +17,7 @@
 </p>
 
 > [!NOTE]
-> This repository accompanies a manuscript currently under preparation at the Faculty of Mathematical Sciences, Shahid Beheshti University, Tehran, Iran. It is kept **Private** until peer review and submission. For GitHub Pages setup instructions, see [`docs/GITHUB_PAGES_GUIDE_FOR_EHSAN.md`](docs/GITHUB_PAGES_GUIDE_FOR_EHSAN.md) *(temporary file)*.
+> This repository accompanies a manuscript currently under preparation at the Faculty of Mathematical Sciences, Shahid Beheshti University, Tehran, Iran. It is kept **Private** until peer review and submission. The academic project page lives in [`docs/`](docs/) (ready for **GitHub Pages** from `main` → `/docs`).
 
 ---
 
@@ -70,7 +71,9 @@ Joint-Random-Forest-AAV-Vasculitis-Paper/
 │   ├── statistical_inference_egfr_ols.csv  # OLS regression estimates (eGFR)
 │   └── statistical_inference_bvas_probit.csv # Ordinal probit estimates (BVAS)
 ├── docs/
-│   └── GITHUB_PAGES_GUIDE_FOR_EHSAN.md     # Temporary GitHub Pages guide
+│   ├── index.html                          # Academic project page (GitHub Pages)
+│   ├── .nojekyll                           # Disable Jekyll processing
+│   └── static/                             # Bulma CSS, JS, figures, JSON data & PDF
 ├── requirements.txt
 ├── LICENSE
 └── README.md
