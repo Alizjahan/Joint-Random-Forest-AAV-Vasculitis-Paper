@@ -58,15 +58,15 @@ Joint-Random-Forest-AAV-Vasculitis-Paper/
 │   ├── JointRF_AAV_Analysis.ipynb          # Self-contained modular executable notebook
 │   └── JointRF_AAV_Analysis.html           # Standalone HTML export with embedded plots & MathJax
 ├── data/
-│   ├── V4_dataset_jerke_2026.csv           # Curated dataset (private collaboration copy)
+│   ├── 260216 V3_2026 von 250228_DataFreeze.csv           # Curated dataset (private collaboration copy)
 │   └── README.md                           # Data provenance & governance notes
 ├── paper/
 │   ├── manuscript_en.tex                   # English manuscript LaTeX source
 │   ├── manuscript_en.pdf                   # Compiled English manuscript PDF
 │   └── figures/                            # Publication-ready figures
 ├── results/
-│   ├── paper1_results.json                 # Complete JSON benchmark outputs
-│   ├── paper1_multi_split_comparison.csv   # Train / Validation / Test summary table
+│   ├── benchmark_results.json                 # Complete JSON benchmark outputs
+│   ├── multi_split_comparison.csv   # Train / Validation / Test summary table
 │   ├── eda_correlations_and_vif.csv        # Correlation & VIF diagnostics
 │   ├── statistical_inference_egfr_ols.csv  # OLS regression estimates (eGFR)
 │   └── statistical_inference_bvas_probit.csv # Ordinal probit estimates (BVAS)
@@ -88,7 +88,7 @@ Joint-Random-Forest-AAV-Vasculitis-Paper/
 | **Case 2 (16 Pruned)** | `VAL` | 20.24 | 20.96 | -3.5% | 0.342 | 0.295 | 65.52% | **75.86%** | 0.547 | **0.691** |
 | **Case 2 (16 Pruned)** | `TEST` | 18.62 | **16.77** | **+9.95%** | 0.146 | **0.308** | 70.00% | **73.33%** | 0.622 | **0.644** |
 
-> *Improvement percentages are computed from unrounded values (`results/paper1_results.json`).*
+> *Improvement percentages are computed from unrounded values (`results/benchmark_results.json`).*
 
 ---
 

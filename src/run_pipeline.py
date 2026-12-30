@@ -44,7 +44,7 @@ if sys.stdout.encoding.lower() != "utf-8":
 CURRENT_DIR = Path(__file__).resolve().parent
 FIG_DIR = CURRENT_DIR / "figures"
 FIG_DIR.mkdir(exist_ok=True)
-DATA_PATH = CURRENT_DIR / "V4_dataset_jerke_2026.csv"
+DATA_PATH = CURRENT_DIR / "260216 V3_2026 von 250228_DataFreeze.csv"
 CODESETS_DIR = Path(r"D:\UNI-c\MSc\Dr-Ehsan-Paper\codesets")
 LOCKED_DIR = CURRENT_DIR.parent / "1- Version" / "locked_splits"
 
@@ -634,7 +634,7 @@ def export_summary_tables(res_case1, res_case2):
                 "تفاضل F1": f"{f1_imp:+.3f}"
             })
     df_summary = pd.DataFrame(rows)
-    df_summary.to_csv(CURRENT_DIR / "paper1_multi_split_comparison.csv", index=False, encoding="utf-8-sig")
+    df_summary.to_csv(CURRENT_DIR / "multi_split_comparison.csv", index=False, encoding="utf-8-sig")
     return df_summary
 
 
@@ -666,7 +666,7 @@ def main():
         "case_1_collinear_22": res_case1,
         "case_2_cleansed_16": res_case2
     }
-    with open(CURRENT_DIR / "paper1_results.json", "w", encoding="utf-8") as f:
+    with open(CURRENT_DIR / "benchmark_results.json", "w", encoding="utf-8") as f:
         json.dump(full_report, f, ensure_ascii=False, indent=2)
 
     print("\n" + "=" * 60)

@@ -7,4 +7,4 @@ This folder contains the curated clinical and proteomic dataset derived from:
 
 ## Important Note Before Publishing Publicly
 This repository is currently **Private** for internal collaboration and manuscript preparation.  
-Before changing repository visibility to **Public**, please verify data-sharing permissions under the governing ethics approval and remove `V4_dataset_jerke_2026.csv` if restricted, keeping only the provenance link and preprocessing instructions.
+Before changing repository visibility to **Public**, please verify data-sharing permissions under the governing ethics approval and remove `260216 V3_2026 von 250228_DataFreeze.csv` if restricted, keeping only the provenance link and preprocessing instructions.
