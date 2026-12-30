@@ -55,8 +55,7 @@ Joint-Random-Forest-AAV-Vasculitis-Paper/
 │   ├── joint_random_forest.py              # Standalone Joint NLL, JointTree & BivariateJointRandomForest
 │   └── run_pipeline.py                     # Full training, inference & benchmark pipeline
 ├── notebooks/
-│   ├── JointRF_AAV_Analysis.ipynb          # Self-contained modular executable notebook
-│   └── JointRF_AAV_Analysis.html           # Standalone HTML export with embedded plots & MathJax
+│   └── JointRF_AAV_Analysis.ipynb          # Reproducible analysis notebook (imports from src/)
 ├── data/
 │   ├── 260216 V3_2026 von 250228_DataFreeze.csv           # Curated dataset (private collaboration copy)
 │   └── README.md                           # Data provenance & governance notes
@@ -123,7 +122,7 @@ bvas_pred = model.predict_y(X_test)
 
 ### Interactive Notebook
 
-Open `notebooks/JointRF_AAV_Analysis.ipynb` (fully self-contained — runs end-to-end with no external scripts) or view the rendered `notebooks/JointRF_AAV_Analysis.html` directly in any browser.
+Open `notebooks/JointRF_AAV_Analysis.ipynb` — all markdown cells are in formal English and core model classes are imported directly from `src/joint_random_forest.py`.
 
 ---
 
