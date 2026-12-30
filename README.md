@@ -144,7 +144,7 @@ This work analyzes the curated clinical and targeted proteomic cohort from:
 | :--- | :--- | :--- |
 | Author | **Alireza Jahanbakhsh** (`@Alizjahan`) | M.Sc. Student in Data Science, Shahid Beheshti University, Tehran, Iran |
 | Author | **Ehsan Shahbazi** (`@EhsanShahbazii`) | M.Sc. Student in Data Science, Shahid Beheshti University, Tehran, Iran |
-| Supervisor & Corresponding Author | **Prof. Ehsan Bahrami Samani** | Professor of Statistics, Shahid Beheshti University, Tehran, Iran |
+| Supervisor & Corresponding Author | [**Prof. Ehsan Bahrami Samani**](https://scholar.google.com/citations?user=P4blMhIAAAAJ&hl=en) ([Google Scholar](https://scholar.google.com/citations?user=P4blMhIAAAAJ&hl=en)) | Professor of Statistics, Shahid Beheshti University, Tehran, Iran |
 
 ---
 
