@@ -29,7 +29,7 @@ Monitoring disease progression and remission in **ANCA-associated vasculitis (AA
 
 Standard machine learning pipelines fit independent regression and classification models, discarding the intrinsic negative physiological correlation ($\rho \approx -0.32$) and overfitting severely on high-dimensional proteomic cohorts. **JointRF-AAV** solves both issues by embedding the **probit scale identification constraint** directly inside a **Constrained Joint Negative Log-Likelihood Loss**:
 
-$$\operatorname{Var}(Y_i^* \mid X_i) = \sigma_b^2 + \sigma_e^2 = 1$$
+$$\mathrm{Var}(Y_i^* \mid X_i) = \sigma_b^2 + \sigma_e^2 = 1$$
 
 ---
 
