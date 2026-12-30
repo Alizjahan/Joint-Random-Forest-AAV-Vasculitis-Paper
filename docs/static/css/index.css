@@ -76,6 +76,29 @@ code, pre {
   font-family: var(--font-mono);
 }
 
+/* Override Bulma's red inline <code> styling with scholarly navy */
+:not(pre) > code {
+  color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+  border: 1px solid #d4dfee;
+  border-radius: 4px;
+  padding: 0.08em 0.32em;
+  font-size: 0.87em;
+  font-weight: 500;
+}
+
+pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.no-upper {
+  text-transform: none;
+}
+
 .tabular {
   font-variant-numeric: tabular-nums;
 }
@@ -445,6 +468,10 @@ code, pre {
   transform: scale(1.01);
 }
 
+.figure-caption .nowrap-math {
+  white-space: nowrap;
+}
+
 .zoom-hint {
   position: absolute;
   right: 0.75rem;
@@ -504,12 +531,13 @@ code, pre {
 
 .kpi-value {
   font-family: var(--font-sans);
-  font-size: 1.65rem;
+  font-size: clamp(1.3rem, 2vw, 1.55rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--color-primary);
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
+  white-space: nowrap;
 }
 
 .kpi-card.is-teal .kpi-value {
@@ -1327,6 +1355,7 @@ code, pre {
 
 .code-card-header code {
   background: rgba(255, 255, 255, 0.12);
+  border: 0;
   color: #f8fafc;
   padding: 0.12rem 0.35rem;
   border-radius: 4px;
@@ -1687,6 +1716,10 @@ code, pre {
     width: 100%;
     padding: 0.55rem 0.75rem;
     font-size: 0.85rem;
+  }
+
+  .figure-caption .nowrap-math {
+    white-space: normal;
   }
 
   .zoom-hint {

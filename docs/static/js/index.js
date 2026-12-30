@@ -197,9 +197,9 @@
             .map((val) => {
               const ratio = val / rowSum;
               const bg = isJoint
-                ? `rgba(12, 79, 74, ${(0.06 + ratio * 0.82).toFixed(2)})`
-                : `rgba(30, 58, 95, ${(0.06 + ratio * 0.82).toFixed(2)})`;
-              const fg = ratio > 0.52 ? '#ffffff' : '#0f172a';
+                ? `rgba(12, 79, 74, ${(0.06 + ratio * 0.86).toFixed(2)})`
+                : `rgba(30, 58, 95, ${(0.06 + ratio * 0.86).toFixed(2)})`;
+              const fg = ratio >= 0.56 ? '#ffffff' : '#0f172a';
               return `<td class="cm-cell" style="background:${bg};color:${fg}">${val}<span>${Math.round(ratio * 100)}%</span></td>`;
             })
             .join('');
